@@ -62,11 +62,11 @@ const styles = StyleSheet.create({
   center: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 100,
-    gap: 10,
+    marginTop: 96,
+    gap: 12,
   },
   muted: {},
   error: {
-    fontWeight: '700',
+    fontWeight: '500',
   },
 });

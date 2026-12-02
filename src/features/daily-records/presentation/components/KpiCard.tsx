@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   value: {
     fontSize: 22,
     lineHeight: 28,
-    fontWeight: '700',
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
     flexShrink: 1,
   },

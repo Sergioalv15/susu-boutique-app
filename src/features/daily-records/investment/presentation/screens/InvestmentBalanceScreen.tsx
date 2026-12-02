@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { Screen } from '../../../../../ui/components/Screen';
 import { LedgerRow } from '../../../../../ui/components/LedgerRow';
@@ -253,11 +254,11 @@ export function InvestmentBalanceScreen() {
             <Text style={[styles.monthPickerTitle, { color: theme.colors.text }]}>Filtrar por mes</Text>
             <View style={styles.monthStepper}>
               <Pressable accessibilityRole="button" accessibilityLabel="Mes anterior" onPress={() => shiftMonthDraft(-1)} style={styles.monthStepButton}>
-                <Text style={[styles.monthStepText, { color: theme.colors.primary }]}>‹</Text>
+                <Feather name="chevron-left" size={20} color={theme.colors.primary} />
               </Pressable>
               <Text style={[styles.monthDraftLabel, { color: theme.colors.text }]}>{monthDraftLabel}</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Mes siguiente" onPress={() => shiftMonthDraft(1)} style={styles.monthStepButton}>
-                <Text style={[styles.monthStepText, { color: theme.colors.primary }]}>›</Text>
+                <Feather name="chevron-right" size={20} color={theme.colors.primary} />
               </Pressable>
             </View>
             <Pressable accessibilityRole="button" onPress={() => { setMonthFilter(null); setMonthPickerVisible(false); }} style={[styles.monthPickerAction, { borderColor: theme.colors.border, borderRadius: theme.radius.md }]}>
@@ -305,7 +306,7 @@ const styles = StyleSheet.create({
   filterChip: {
     minHeight: 40,
     borderWidth: 1,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     justifyContent: 'center',
   },
   filterLabel: {
@@ -341,7 +342,7 @@ const styles = StyleSheet.create({
     minHeight: 72,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 8,
   },
   stateText: {
     fontSize: 14,
@@ -361,7 +362,7 @@ const styles = StyleSheet.create({
   },
   loadMoreLabel: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   modalBackdrop: {
     flex: 1,
@@ -372,11 +373,11 @@ const styles = StyleSheet.create({
   monthPicker: {
     borderWidth: 1,
     padding: 20,
-    gap: 14,
+    gap: 16,
   },
   monthPickerTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   monthStepper: {
     minHeight: 56,
@@ -389,10 +390,6 @@ const styles = StyleSheet.create({
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  monthStepText: {
-    fontSize: 32,
-    fontWeight: '600',
   },
   monthDraftLabel: {
     flex: 1,

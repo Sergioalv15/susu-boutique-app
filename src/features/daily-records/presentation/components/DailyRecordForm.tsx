@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   field: {
-    gap: 6,
+    gap: 8,
   },
   fieldLabel: {
     fontSize: 15,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 48,
     borderWidth: 1,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 17,
   },
   computedValue: {

@@ -19,6 +19,7 @@ import {
 import { StoreRepository } from '../application/StoreRepository';
 import { normalizeSale, positiveInteger, safeTotal } from '../domain/salePricing';
 import { completeCost, consumeFifo, CostLot, nonnegativeTotal, validatePurchaseCost } from '../domain/stockCost';
+import { SaleUndoResult } from '../domain/types';
 
 type CategoryRow = {
   id: number;
@@ -58,6 +59,7 @@ type StockMovementRow = {
   created_at: string;
   cost_total_cents: number | null;
   charged_total_cents: number | null;
+  sale_id: number | null;
 };
 
 function mapCategory(row: CategoryRow): StoreCategory {
@@ -92,6 +94,7 @@ function mapStockMovement(row: StockMovementRow): StockMovement {
     createdAt: row.created_at,
     costTotalCents: row.cost_total_cents,
     chargedTotalCents: row.charged_total_cents,
+    saleId: row.sale_id,
   };
 }
 
@@ -495,7 +498,7 @@ export class SQLiteStoreRepository implements StoreRepository {
               supplier.name AS supplier_name,
               movement.note,
               movement.cost_total_cents, movement.charged_total_cents,
-              movement.created_at
+              movement.created_at, movement.sale_id
        FROM store_stock_movements AS movement
        JOIN store_price_groups AS price_group ON price_group.id = movement.price_group_id
        JOIN store_categories AS category ON category.id = price_group.category_id
@@ -505,5 +508,88 @@ export class SQLiteStoreRepository implements StoreRepository {
       [normalizedLimit],
     ));
     return rows.map(mapStockMovement);
+  }
+
+  /**
+   * Restores the units a sale consumed and removes the sale from the local
+   * database. Both undo entry points share this logic; the logistics variant
+   * simply exists so the service surface mirrors the Supabase implementation.
+   */
+  private async undoStoredSale(saleId: number): Promise<SaleUndoResult> {
+    return withDatabaseAccess(async (db) => {
+      let result: SaleUndoResult | null = null;
+      await db.withTransactionAsync(async () => {
+        const sale = await db.getFirstAsync<{ id: number }>(
+          'SELECT id FROM store_sales WHERE id = ?', [saleId],
+        );
+        if (!sale) throw new Error('La venta no existe.');
+
+        const saleItems = await db.getAllAsync<{
+          price_group_id: number;
+          units_sold: number;
+        }>('SELECT price_group_id, units_sold FROM store_sale_items WHERE sale_id = ?', [saleId]);
+        if (saleItems.length === 0) throw new Error('La venta no tiene items.');
+
+        const unitsRestored = safeTotal(saleItems.map((item) => item.units_sold));
+        const groupsToRestore = new Map<number, number>();
+        for (const item of saleItems) {
+          const restored = safeTotal([groupsToRestore.get(item.price_group_id) ?? 0, item.units_sold]);
+          groupsToRestore.set(item.price_group_id, restored);
+        }
+
+        for (const [groupId, units] of groupsToRestore) {
+          // Restore FIFO lots first, oldest lots are the ones consumption drained.
+          const lots = await db.getAllAsync<{
+            id: number;
+            received_units: number;
+            remaining_units: number;
+          }>(
+            `SELECT id, received_units, remaining_units
+             FROM store_stock_lots
+             WHERE price_group_id = ?
+             ORDER BY id ASC`,
+            [groupId],
+          );
+
+          let pending = units;
+          for (const lot of lots) {
+            if (pending <= 0) break;
+            const capacity = lot.received_units - lot.remaining_units;
+            if (capacity <= 0) continue;
+            const restore = Math.min(capacity, pending);
+            await db.runAsync(
+              'UPDATE store_stock_lots SET remaining_units = remaining_units + ? WHERE id = ?',
+              [restore, lot.id],
+            );
+            pending -= restore;
+          }
+          if (pending > 0) {
+            throw new Error('No se puede restaurar el stock porque los lotes ya no coinciden con la venta.');
+          }
+
+          await db.runAsync(
+            'UPDATE store_price_groups SET stock_units = stock_units + ? WHERE id = ?',
+            [units, groupId],
+          );
+        }
+
+        await db.runAsync('DELETE FROM store_stock_movements WHERE sale_id = ?', [saleId]);
+        await db.runAsync('DELETE FROM store_sale_items WHERE sale_id = ?', [saleId]);
+        await db.runAsync('DELETE FROM store_sales WHERE id = ?', [saleId]);
+
+        result = { saleId, status: 'undone', unitsRestored };
+      });
+
+      if (!result) throw new Error('No se pudo deshacer la venta.');
+      return result;
+    });
+  }
+
+  undoSale(saleId: number): Promise<SaleUndoResult> {
+    return this.undoStoredSale(saleId);
+  }
+
+  undoSaleFromLogistics(saleId: number): Promise<SaleUndoResult> {
+    return this.undoStoredSale(saleId);
   }
 }

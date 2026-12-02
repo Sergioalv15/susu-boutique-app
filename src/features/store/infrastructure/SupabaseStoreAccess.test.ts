@@ -21,6 +21,7 @@ const migrations = [
   '20261115130000_owner_stock_catalog_crud.sql',
   '20261115140000_stock_subgroup_adjustments.sql',
   '20261120100000_sale_undo.sql',
+  '20261202000000_logistics_sale_undo.sql',
 ];
 
 type JsonRecord = Record<string, unknown>;
@@ -57,6 +58,13 @@ async function callSale(db: PGlite, userId: string, requestId: string, priceGrou
 async function callUndo(db: PGlite, userId: string, saleId: number): Promise<JsonRecord> {
   return asUser(db, userId, async () => {
     const { rows } = await db.query('select public.undo_store_sale($1::bigint) as result', [saleId]);
+    return columnValue(rows[0], 'result') as JsonRecord;
+  });
+}
+
+async function callLogisticsUndo(db: PGlite, userId: string, saleId: number): Promise<JsonRecord> {
+  return asUser(db, userId, async () => {
+    const { rows } = await db.query('select public.undo_store_sale_from_logistics($1::bigint) as result', [saleId]);
     return columnValue(rows[0], 'result') as JsonRecord;
   });
 }
@@ -640,6 +648,57 @@ describe('Supabase store RPC role boundaries', () => {
     ));
     expect(rows).toEqual([{ remaining_units: 1 }]);
     await expect(callTodaySummary(db, ownerId)).resolves.toMatchObject({ totalCents: 1000, unitsSold: 1 });
+  });
+
+  it('removes a sale from logistics, restoring stock and clearing movements without a time limit', async () => {
+    const sale = await callSale(db, ownerId, 'logistics-undo-sale-1', priceGroupId);
+    const saleId = Number(sale.saleId);
+    await db.query(
+      "update public.store_sales set sold_at = now() - interval '5 minutes' where id = $1::bigint",
+      [saleId],
+    );
+    await expect(callTodaySummary(db, ownerId)).resolves.toMatchObject({ totalCents: 1000, unitsSold: 1 });
+
+    await expect(callLogisticsUndo(db, ownerId, saleId)).resolves.toMatchObject({
+      saleId, status: 'undone', unitsRestored: 1,
+    });
+
+    const { rows: sales } = await db.query('select id from public.store_sales where id = $1::bigint', [saleId]);
+    expect(sales).toEqual([]);
+    const { rows: movements } = await db.query('select id from public.store_stock_movements where sale_id = $1::bigint', [saleId]);
+    expect(movements).toEqual([]);
+    const { rows: allocations } = await db.query('select sale_id from public.store_sale_lot_allocations where sale_id = $1::bigint', [saleId]);
+    expect(allocations).toEqual([]);
+    const { rows: lots } = await db.query<{ remaining_units: number }>(
+      'select remaining_units from public.store_stock_lots where unit_cost_cents = 400 order by id',
+    );
+    expect(lots).toEqual([{ remaining_units: 2 }]);
+    await expect(callTodaySummary(db, ownerId)).resolves.toMatchObject({ totalCents: 0, unitsSold: 0 });
+  });
+
+  it('deletes a sale that was already reversed without restoring its stock twice', async () => {
+    const sale = await callSale(db, ownerId, 'logistics-undo-reversed-sale-1', priceGroupId);
+    const saleId = Number(sale.saleId);
+    await expect(callUndo(db, ownerId, saleId)).resolves.toMatchObject({ status: 'undone' });
+
+    await expect(callLogisticsUndo(db, ownerId, saleId)).resolves.toMatchObject({
+      saleId, status: 'undone', unitsRestored: 1,
+    });
+
+    const { rows: lots } = await db.query<{ remaining_units: number }>(
+      'select remaining_units from public.store_stock_lots where unit_cost_cents = 400 order by id',
+    );
+    expect(lots).toEqual([{ remaining_units: 2 }]);
+    const { rows: sales } = await db.query('select id from public.store_sales where id = $1::bigint', [saleId]);
+    expect(sales).toEqual([]);
+    const { rows: movements } = await db.query('select id from public.store_stock_movements where sale_id = $1::bigint', [saleId]);
+    expect(movements).toEqual([]);
+  });
+
+  it('restricts logistics undo to owners', async () => {
+    const sale = await callSale(db, staffId, 'staff-logistics-undo-sale-1', priceGroupId);
+    await expect(callLogisticsUndo(db, staffId, Number(sale.saleId))).rejects.toMatchObject({ code: '42501' });
+    await expect(callLogisticsUndo(db, ownerId, Number(sale.saleId))).resolves.toMatchObject({ status: 'undone' });
   });
 
   it('does not grant authenticated users direct execution of private sale helpers', async () => {

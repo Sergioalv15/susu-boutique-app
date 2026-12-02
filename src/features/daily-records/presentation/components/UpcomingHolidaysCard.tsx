@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    gap: 6,
+    gap: 8,
   },
   title: {
     fontSize: 23,
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   holidayName: {
     fontSize: 21,
     lineHeight: 27,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   holidayDate: {
     fontSize: 15,

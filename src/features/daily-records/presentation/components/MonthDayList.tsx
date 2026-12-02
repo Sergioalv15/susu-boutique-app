@@ -79,10 +79,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   list: {
-    gap: 6,
+    gap: 8,
   },
   row: {
     borderWidth: 1,
@@ -93,11 +93,11 @@ const styles = StyleSheet.create({
   left: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
   },
   dayNumber: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '500',
     minWidth: 24,
   },
   weekday: {

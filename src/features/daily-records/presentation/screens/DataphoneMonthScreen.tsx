@@ -71,7 +71,7 @@ export function DataphoneMonthScreen() {
                 backgroundColor: theme.colors.primary,
                 borderRadius: theme.radius.md,
                 paddingHorizontal: theme.spacing.md,
-                paddingVertical: 10,
+                paddingVertical: 12,
               },
             ]}
             onPress={() => router.back()}
@@ -175,8 +175,8 @@ const styles = StyleSheet.create({
     fontSize: 28,
   },
   list: {
-    marginTop: 14,
-    gap: 6,
+    marginTop: 16,
+    gap: 8,
   },
   row: {
     minHeight: 52,
@@ -189,11 +189,11 @@ const styles = StyleSheet.create({
   left: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: 12,
   },
   dayNumber: {
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "500",
     minWidth: 24,
   },
   weekday: {
@@ -202,13 +202,13 @@ const styles = StyleSheet.create({
   },
   amount: {
     fontSize: 16,
-    fontWeight: "700",
+    fontWeight: "500",
   },
   center: {
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 60,
-    gap: 10,
+    marginTop: 64,
+    gap: 12,
   },
   muted: {},
   message: {
@@ -218,6 +218,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   retryText: {
-    fontWeight: "700",
+    fontWeight: "500",
   },
 });

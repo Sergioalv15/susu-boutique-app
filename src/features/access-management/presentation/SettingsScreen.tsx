@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 28,
+    fontWeight: '500',
   },
   description: {
     fontSize: 15,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 48,
     borderWidth: 1,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     fontSize: 16,
   },
   roleOptions: {
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     minHeight: 64,
     borderWidth: 1,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,

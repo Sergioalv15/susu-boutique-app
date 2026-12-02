@@ -267,25 +267,25 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   monthCaption: {
-    marginTop: -4,
+    marginTop: 0,
     fontSize: 13,
-    lineHeight: 19,
+    lineHeight: 20,
   },
   netCard: {
     minWidth: 0,
     borderWidth: 1,
     borderRadius: 12,
     padding: 16,
-    gap: 6,
+    gap: 8,
   },
   cardLabel: {
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 20,
   },
   netValue: {
     fontSize: 34,
     lineHeight: 43,
-    fontWeight: '700',
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
     flexShrink: 1,
   },
@@ -301,11 +301,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 14,
     overflow: 'hidden',
-    padding: 14,
-    gap: 10,
+    padding: 16,
+    gap: 12,
   },
   availableSummary: {
-    gap: 2,
+    gap: 4,
   },
   availableLabel: {
     fontSize: 15,
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
   availableValue: {
     fontSize: 36,
     lineHeight: 45,
-    fontWeight: '700',
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
     flexShrink: 1,
   },
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   },
   investmentActionLabel: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '500',
     textAlign: 'center',
   },
   emptyHint: {

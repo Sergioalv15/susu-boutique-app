@@ -26,7 +26,8 @@ export interface StoreRepository {
   receiveStock(input: ReceiveStockInput): Promise<StorePriceGroup>;
   addStock(input: AddStoreStockInput): Promise<StorePriceGroup>;
   completeSale(input: CompleteSaleInput): Promise<SaleReceipt>;
-  undoSale?(saleId: number): Promise<SaleUndoResult>;
+  undoSale(saleId: number): Promise<SaleUndoResult>;
+  undoSaleFromLogistics(saleId: number): Promise<SaleUndoResult>;
   getTodaySummary(date: string): Promise<TodaySalesSummary>;
   listRecentMovements(limit?: number): Promise<StockMovement[]>;
 }

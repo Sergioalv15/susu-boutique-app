@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     marginVertical: 8,
   },
   copy: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   message: {
     fontSize: 13,
@@ -75,11 +75,11 @@ const styles = StyleSheet.create({
     minWidth: 88,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 14,
-    marginVertical: 2,
+    paddingHorizontal: 16,
+    marginVertical: 4,
   },
   actionText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
   },
 });

@@ -211,7 +211,7 @@ function KpiTile({
       ]}
     >
       <View style={styles.kpiHeading}>
-        <Feather name={icon} size={13} color={theme.colors.primary} />
+        <Feather name={icon} size={13} color={theme.colors.mutedText} />
         <Text style={[styles.kpiLabel, { color: theme.colors.mutedText }]} numberOfLines={1}>
           {label}
         </Text>
@@ -252,7 +252,7 @@ function Panel({
     >
       <View style={styles.panelHeading}>
         <View style={[styles.panelIcon, { backgroundColor: theme.colors.card, borderRadius: theme.radius.sm }]}>
-          <Feather name={icon} size={14} color={theme.colors.primary} />
+          <Feather name={icon} size={14} color={theme.colors.mutedText} />
         </View>
         <View style={styles.grow}>
           <Text style={[styles.panelTitle, { color: theme.colors.text }]}>{title}</Text>
@@ -369,7 +369,7 @@ export function LogisticsDashboard({
       <FadeIn>
         <View style={styles.heading}>
           <View style={styles.grow}>
-            <Text style={[styles.eyebrow, { color: theme.colors.primary }]}>PANEL DE CONTROL</Text>
+            <Text style={[styles.eyebrow, { color: theme.colors.mutedText }]}>Panel de control</Text>
             <Text style={[styles.title, { color: theme.colors.text }]}>Logística y contabilidad</Text>
             <Text style={[styles.subtitle, { color: theme.colors.mutedText }]}>
               {monthLabel} · inventario, margen y resultado del mes
@@ -414,7 +414,7 @@ export function LogisticsDashboard({
 
       <FadeIn delay={staggerDelay(2)}>
         <View style={styles.toolbar}>
-          <Text style={[styles.filterLabel, { color: theme.colors.mutedText }]}>Insights</Text>
+          <Text style={[styles.filterLabel, { color: theme.colors.mutedText }]}>Indicadores</Text>
           {INSIGHTS.map((insight) => (
             <Toggle
               key={insight.key}
@@ -608,55 +608,55 @@ const styles = StyleSheet.create({
   root: { gap: 12 },
   grow: { flex: 1, minWidth: 0 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1.1, marginBottom: 4 },
-  title: { fontSize: 24, fontWeight: '700', letterSpacing: -0.3 },
-  subtitle: { fontSize: 13, marginTop: 2 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7 },
-  dot: { width: 7, height: 7, borderRadius: 4 },
-  badgeText: { fontSize: 12, fontWeight: '600' },
-  toolbar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 10 },
-  monthPicker: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  monthButton: { width: 30, height: 30, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  monthLabel: { fontSize: 13, fontWeight: '700' },
-  filterGroup: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  filterLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', marginRight: 2 },
-  toggle: { borderWidth: 1, paddingHorizontal: 10, paddingVertical: 5, maxWidth: 180 },
-  toggleText: { fontSize: 12, fontWeight: '600' },
-  kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  eyebrow: { fontSize: 12, fontWeight: '500', marginBottom: 8 },
+  title: { fontSize: 28, fontWeight: '500' },
+  subtitle: { fontSize: 13, marginTop: 4 },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  badgeText: { fontSize: 13, fontWeight: '500' },
+  toolbar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 12 },
+  monthPicker: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  monthButton: { width: 32, height: 32, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  monthLabel: { fontSize: 13, fontWeight: '500' },
+  filterGroup: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  filterLabel: { fontSize: 13, fontWeight: '500' },
+  toggle: { borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, maxWidth: 180 },
+  toggleText: { fontSize: 13, fontWeight: '500' },
+  kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kpiGridDesktop: { flexWrap: 'nowrap' },
-  kpi: { flexGrow: 1, flexBasis: 150, minWidth: 0, borderWidth: 1, padding: 12, gap: 3 },
-  kpiHeading: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  kpiLabel: { flex: 1, fontSize: 12, fontWeight: '600' },
-  kpiValue: { fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -0.3 },
-  kpiHint: { fontSize: 12 },
-  panelGrid: { gap: 10 },
+  kpi: { flexGrow: 1, flexBasis: 150, minWidth: 0, borderWidth: 1, padding: 16, gap: 8 },
+  kpiHeading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  kpiLabel: { flex: 1, fontSize: 13, fontWeight: '500' },
+  kpiValue: { fontSize: 24, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  kpiHint: { fontSize: 13 },
+  panelGrid: { gap: 12 },
   panelGridDesktop: { flexDirection: 'row', alignItems: 'flex-start' },
   panelCell: { flex: 1, minWidth: 0 },
-  panel: { borderWidth: 1, padding: 14, gap: 9 },
-  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 2 },
-  panelIcon: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  panelTitle: { fontSize: 15, fontWeight: '700' },
-  panelSubtitle: { fontSize: 12 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 22 },
-  rowEmphasis: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 7, marginTop: 1 },
-  rowLabel: { flex: 1, fontSize: 13, lineHeight: 18 },
-  rowLabelStrong: { fontWeight: '700' },
-  rowValue: { flexShrink: 1, fontSize: 13, fontWeight: '600', textAlign: 'right', fontVariant: ['tabular-nums'] },
-  rowValueStrong: { fontSize: 15, fontWeight: '700' },
-  barHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  barValue: { fontSize: 14, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  track: { height: 7, borderRadius: 4, overflow: 'hidden' },
+  panel: { borderWidth: 1, padding: 16, gap: 12 },
+  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
+  panelIcon: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  panelTitle: { fontSize: 16, fontWeight: '500' },
+  panelSubtitle: { fontSize: 13 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 24 },
+  rowEmphasis: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 8, marginTop: 0 },
+  rowLabel: { flex: 1, fontSize: 13, lineHeight: 20 },
+  rowLabelStrong: { fontWeight: '500' },
+  rowValue: { flexShrink: 1, fontSize: 13, fontWeight: '500', textAlign: 'right', fontVariant: ['tabular-nums'] },
+  rowValueStrong: { fontSize: 15, fontWeight: '500' },
+  barHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  barValue: { fontSize: 14, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  track: { height: 8, borderRadius: 4, overflow: 'hidden' },
   progress: { height: '100%', borderRadius: 4 },
   splitNumbers: { flexDirection: 'row', gap: 8, paddingVertical: 4 },
-  number: { fontSize: 19, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  numberLabel: { fontSize: 11 },
-  note: { fontSize: 11.5, lineHeight: 16 },
-  categoryRow: { gap: 5 },
-  categoryHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  categoryValue: { fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  categoryHint: { fontSize: 11.5 },
+  number: { fontSize: 20, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  numberLabel: { fontSize: 12 },
+  note: { fontSize: 12, lineHeight: 20 },
+  categoryRow: { gap: 8 },
+  categoryHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  categoryValue: { fontSize: 13, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  categoryHint: { fontSize: 12 },
   chipGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexGrow: 1, flexBasis: '30%', minWidth: 96, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, gap: 1 },
-  chipValue: { fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  chipLabel: { fontSize: 11 },
+  chip: { flexGrow: 1, flexBasis: '30%', minWidth: 96, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, gap: 4 },
+  chipValue: { fontSize: 16, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  chipLabel: { fontSize: 12 },
 });

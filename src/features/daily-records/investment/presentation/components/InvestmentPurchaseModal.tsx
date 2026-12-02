@@ -341,16 +341,16 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   dateValue: {
     minHeight: 40,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 15,
     textTransform: 'capitalize',
   },
   field: {
-    gap: 6,
+    gap: 8,
   },
   fieldLabel: {
     fontSize: 15,
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    paddingVertical: 10,
+    paddingVertical: 12,
     paddingHorizontal: 12,
     fontSize: 17,
   },
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     minHeight: 48,
-    paddingVertical: 10,
+    paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -415,11 +415,11 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   modalButtonText: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 15,
   },
   modalButtonTextPrimary: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 15,
   },
   button: {
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonText: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 14,
     textAlign: 'center',
   },

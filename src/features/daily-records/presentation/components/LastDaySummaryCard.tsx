@@ -53,8 +53,8 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   title: {
     fontSize: 22,
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   state: {
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 15,
   },
 });

@@ -125,7 +125,7 @@ export function SupplierFormScreen() {
 
 const styles = StyleSheet.create({
   form: {
-    gap: 14,
+    gap: 16,
   },
   center: {
     alignItems: 'center',
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   field: {
-    gap: 6,
+    gap: 8,
   },
   fieldLabel: {
     fontSize: 15,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 17,
   },
   inputMultiline: {

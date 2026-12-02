@@ -28,7 +28,7 @@ function MetricCard({ icon, label, value, hint, help, desktop }: MetricProps) {
     ]}>
       <View style={styles.metricHeading}>
         <View style={[styles.iconBox, { backgroundColor: theme.colors.card, borderRadius: theme.radius.md }]}>
-          <Feather name={icon} size={16} color={theme.colors.primary} />
+          <Feather name={icon} size={16} color={theme.colors.mutedText} />
         </View>
         <Text style={[styles.metricLabel, { color: theme.colors.mutedText }]}>{label}</Text>
         {help ? (
@@ -40,7 +40,7 @@ function MetricCard({ icon, label, value, hint, help, desktop }: MetricProps) {
             onPress={() => setShowHelp((current) => !current)}
             style={[styles.helpButton, { borderColor: theme.colors.border }]}
           >
-            <Text style={[styles.helpSymbol, { color: theme.colors.primary }]}>?</Text>
+            <Text style={[styles.helpSymbol, { color: theme.colors.mutedText }]}>?</Text>
           </Pressable>
         ) : null}
       </View>
@@ -99,8 +99,8 @@ export function StoreDashboard({ stock, sales }: { stock: StoreStockItem[]; sale
     <View style={styles.dashboard}>
       <View style={styles.dashboardHeading}>
         <View style={styles.grow}>
-          <Text style={[styles.eyebrow, { color: theme.colors.primary }]}>RESUMEN DE TIENDA</Text>
-          <Text style={[styles.dashboardTitle, text]}>Tu negocio, claro</Text>
+          <Text style={[styles.eyebrow, muted]}>Resumen de tienda</Text>
+          <Text style={[styles.dashboardTitle, text]}>Stock, ventas y costes de la boutique</Text>
           <Text style={[styles.dashboardSubtitle, muted]}>Datos acumulados desde el primer registro</Text>
         </View>
         <View style={[styles.liveBadge, { backgroundColor: theme.colors.card, borderRadius: theme.radius.lg }]}>
@@ -137,7 +137,7 @@ export function StoreDashboard({ stock, sales }: { stock: StoreStockItem[]; sale
             </View>
           </View>
           <View style={[styles.statusLine, { backgroundColor: theme.colors.card, borderRadius: theme.radius.md }]}>
-            <Feather name={data.missingInvestment === 0 && data.total > 0 ? 'check-circle' : 'clock'} size={17} color={theme.colors.primary} />
+            <Feather name={data.missingInvestment === 0 && data.total > 0 ? 'check-circle' : 'clock'} size={16} color={theme.colors.mutedText} />
             <Text style={[styles.statusText, text]}>
               {data.total === 0 ? 'Añade stock para calcular el objetivo.' : data.missingInvestment == null ? 'Falta el coste de algunas unidades.' : data.missingInvestment === 0 ? 'La inversión en joyas está recuperada.' : `Faltan ${formatEuros(data.missingInvestment)} para recuperarla.`}
             </Text>
@@ -192,7 +192,7 @@ export function StoreDashboard({ stock, sales }: { stock: StoreStockItem[]; sale
             <View style={styles.netHeading}>
               <Text style={[styles.detailHeading, text]}>Estimación de beneficio neto</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Ayuda sobre beneficio neto estimado" accessibilityState={{ expanded: showNetHelp }} hitSlop={8} onPress={() => setShowNetHelp((current) => !current)} style={[styles.helpButton, { borderColor: theme.colors.border }]}>
-                <Text style={[styles.helpSymbol, { color: theme.colors.primary }]}>?</Text>
+                <Text style={[styles.helpSymbol, { color: theme.colors.mutedText }]}>?</Text>
               </Pressable>
             </View>
             {showNetHelp ? <Text style={[styles.helpText, text]}>Beneficio bruto previsto menos los gastos que escribas. Es una estimación y no se guarda.</Text> : null}
@@ -219,62 +219,62 @@ const styles = StyleSheet.create({
   dashboard: { gap: 16 },
   dashboardHeading: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   grow: { flex: 1 },
-  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1.2, marginBottom: 5 },
-  dashboardTitle: { fontSize: 26, fontWeight: '700', letterSpacing: -0.4 },
-  dashboardSubtitle: { fontSize: 14, marginTop: 3 },
-  liveBadge: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 11, paddingVertical: 8 },
-  liveDot: { width: 7, height: 7, borderRadius: 4 },
-  liveText: { fontSize: 13, fontWeight: '600' },
+  eyebrow: { fontSize: 12, fontWeight: '500', marginBottom: 8 },
+  dashboardTitle: { fontSize: 28, fontWeight: '500' },
+  dashboardSubtitle: { fontSize: 13, marginTop: 4 },
+  liveBadge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  liveDot: { width: 8, height: 8, borderRadius: 4 },
+  liveText: { fontSize: 13, fontWeight: '500' },
   metricsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  metricCard: { borderWidth: 1, padding: 15, minHeight: 142, gap: 8 },
-  metricDesktop: { flex: 1, minWidth: 185 },
-  metricMobile: { width: '100%', minHeight: 126 },
-  metricHeading: { minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  iconBox: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
-  metricLabel: { flex: 1, fontSize: 13, fontWeight: '600' },
-  metricValue: { fontSize: 26, fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -0.4 },
-  caption: { fontSize: 13, lineHeight: 19 },
+  metricCard: { borderWidth: 1, padding: 16, minHeight: 144, gap: 8 },
+  metricDesktop: { flex: 1, minWidth: 192 },
+  metricMobile: { width: '100%', minHeight: 128 },
+  metricHeading: { minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  iconBox: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  metricLabel: { flex: 1, fontSize: 13, fontWeight: '500' },
+  metricValue: { fontSize: 28, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  caption: { fontSize: 13, lineHeight: 20 },
   helpButton: { width: 28, height: 28, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  helpSymbol: { fontSize: 14, fontWeight: '700' },
-  helpText: { fontSize: 13, lineHeight: 19 },
+  helpSymbol: { fontSize: 14, fontWeight: '500' },
+  helpText: { fontSize: 13, lineHeight: 20 },
   overviewGrid: { gap: 12 },
   overviewDesktop: { flexDirection: 'row' },
   overviewMobile: { flexDirection: 'column' },
-  primaryPanel: { flex: 1.25, borderWidth: 1, padding: 18, gap: 16 },
-  secondaryPanel: { flex: 1, borderWidth: 1, padding: 18, gap: 16 },
+  primaryPanel: { flex: 1.25, borderWidth: 1, padding: 20, gap: 16 },
+  secondaryPanel: { flex: 1, borderWidth: 1, padding: 20, gap: 16 },
   panelHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  panelTitle: { fontSize: 17, fontWeight: '700' },
-  panelPercent: { fontSize: 24, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  track: { height: 9, borderRadius: 5, overflow: 'hidden' },
-  progress: { height: '100%', borderRadius: 5 },
+  panelTitle: { fontSize: 16, fontWeight: '500' },
+  panelPercent: { fontSize: 28, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  track: { height: 8, borderRadius: 4, overflow: 'hidden' },
+  progress: { height: '100%', borderRadius: 4 },
   splitValues: { flexDirection: 'row', gap: 16 },
   alignEnd: { alignItems: 'flex-end' },
-  panelValue: { fontSize: 20, fontWeight: '700', fontVariant: ['tabular-nums'], marginTop: 3 },
-  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 9, padding: 11 },
-  statusText: { flex: 1, fontSize: 13, lineHeight: 18 },
-  stockNumbers: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
-  stockNumber: { fontSize: 23, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  verticalRule: { width: 1, height: 34 },
-  detailsToggle: { minHeight: 64, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  toggleTitle: { fontSize: 16, fontWeight: '700' },
-  detailsPanel: { borderWidth: 1, padding: 18, gap: 18 },
+  panelValue: { fontSize: 20, fontWeight: '500', fontVariant: ['tabular-nums'], marginTop: 4 },
+  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 },
+  statusText: { flex: 1, fontSize: 13, lineHeight: 20 },
+  stockNumbers: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
+  stockNumber: { fontSize: 24, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  verticalRule: { width: 1, height: 32 },
+  detailsToggle: { minHeight: 64, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  toggleTitle: { fontSize: 16, fontWeight: '500' },
+  detailsPanel: { borderWidth: 1, padding: 20, gap: 20 },
   detailColumns: { gap: 24 },
   detailColumnsDesktop: { flexDirection: 'row' },
   detailColumnsMobile: { flexDirection: 'column' },
-  detailGroup: { flex: 1, gap: 11 },
-  detailHeading: { fontSize: 16, fontWeight: '700' },
+  detailGroup: { flex: 1, gap: 12 },
+  detailHeading: { fontSize: 16, fontWeight: '500' },
   detailRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
-  detailLabel: { flex: 1, fontSize: 14, lineHeight: 19 },
-  detailValue: { flexShrink: 1, fontSize: 15, fontWeight: '700', textAlign: 'right', fontVariant: ['tabular-nums'] },
-  netSection: { borderTopWidth: 1, paddingTop: 18, gap: 12 },
-  netHeading: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  detailLabel: { flex: 1, fontSize: 14, lineHeight: 20 },
+  detailValue: { flexShrink: 1, fontSize: 15, fontWeight: '500', textAlign: 'right', fontVariant: ['tabular-nums'] },
+  netSection: { borderTopWidth: 1, paddingTop: 20, gap: 12 },
+  netHeading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   netGrid: { gap: 12 },
   netGridDesktop: { flexDirection: 'row', alignItems: 'stretch' },
   netGridMobile: { flexDirection: 'column' },
-  expenseField: { flex: 1.2, gap: 7 },
-  inputLabel: { fontSize: 14, fontWeight: '600' },
-  input: { minHeight: 48, borderWidth: 1, paddingHorizontal: 13, fontSize: 17 },
-  netResult: { flex: 1, padding: 14, justifyContent: 'center' },
-  netValue: { fontSize: 25, fontWeight: '700', fontVariant: ['tabular-nums'], marginTop: 4 },
-  error: { fontSize: 14, lineHeight: 19 },
+  expenseField: { flex: 1.2, gap: 8 },
+  inputLabel: { fontSize: 14, fontWeight: '500' },
+  input: { minHeight: 48, borderWidth: 1, paddingHorizontal: 16, fontSize: 16 },
+  netResult: { flex: 1, padding: 16, justifyContent: 'center' },
+  netValue: { fontSize: 28, fontWeight: '500', fontVariant: ['tabular-nums'], marginTop: 4 },
+  error: { fontSize: 14, lineHeight: 20 },
 });

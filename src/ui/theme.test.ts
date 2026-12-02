@@ -35,7 +35,7 @@ describe('theme helpers', () => {
     expect(dark.colors.onPrimary).toBe('#183323');
     expect(light.spacing.md).toBe(16);
     expect(light.spacing.compact).toBe(12);
-    expect(dark.radius.md).toBe(10);
+    expect(dark.radius.md).toBe(12);
     expect(light.typography.serifFamily).toBeTruthy();
   });
 

@@ -271,14 +271,14 @@ const styles = StyleSheet.create({
   },
   retryButton: {},
   retryButtonText: {
-    fontWeight: "700",
+    fontWeight: "500",
   },
   buttonPressed: {
     opacity: 0.65,
   },
   dayActions: {
     marginTop: 2,
-    gap: 6,
+    gap: 8,
   },
   dayActionsLabel: {
     fontSize: 13,
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   modalBackdrop: { flex: 1, justifyContent: "center", padding: 24, backgroundColor: "rgba(0,0,0,0.45)" },
-  actionMenu: { borderWidth: 1, padding: 18, gap: 8 },
-  actionMenuTitle: { fontSize: 17, fontWeight: "700", textAlign: "center", marginBottom: 4 },
+  actionMenu: { borderWidth: 1, padding: 20, gap: 8 },
+  actionMenuTitle: { fontSize: 17, fontWeight: "500", textAlign: "center", marginBottom: 4 },
   menuAction: { minHeight: 48, alignItems: "center", justifyContent: "center", padding: 8 },
 });
