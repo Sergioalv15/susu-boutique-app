@@ -1,10 +1,11 @@
 import { Feather } from '@expo/vector-icons';
-import { Alert, GestureResponderEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { GestureResponderEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../../../core/theme/ThemeProvider';
 import { summarizeMovements } from '../../domain/movementHistory';
 import type { StockMovement, StockMovementType } from '../../domain/types';
 import { formatEuros } from './StoreComponents';
 import { storeService } from '../../infrastructure/container';
+import { undoMovementSale } from './movementSaleUndo';
 
 const KINDS: Record<StockMovementType, { label: string; icon: keyof typeof Feather.glyphMap }> = {
   venta: { label: 'Venta', icon: 'shopping-bag' },
@@ -92,25 +93,7 @@ export function MovementRow({
   const handleUndo = (event: GestureResponderEvent) => {
     event.stopPropagation();
     if (saleId == null || !onUndo) return;
-    Alert.alert(
-      'Deshacer venta',
-      '¿Seguro que quieres deshacer esta venta? Se restaurará el stock y se eliminará el registro de la venta.',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Deshacer',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await storeService.undoSaleFromLogistics(saleId);
-              onUndo();
-            } catch (error) {
-              Alert.alert('Error', error instanceof Error ? error.message : 'No se pudo deshacer la venta.');
-            }
-          },
-        },
-      ],
-    );
+    void undoMovementSale(saleId, (id) => storeService.undoSaleFromLogistics(id), onUndo);
   };
 
   return (
