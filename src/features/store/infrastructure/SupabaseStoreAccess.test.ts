@@ -24,6 +24,7 @@ const migrations = [
   '20261121100000_reactivate_archived_store_price_groups.sql',
   '20261121120000_reactivate_archived_store_categories.sql',
   '20261202000000_logistics_sale_undo.sql',
+  '20261207100000_sale_undo_removes_sale.sql',
 ];
 
 type JsonRecord = Record<string, unknown>;
@@ -495,7 +496,7 @@ describe('Supabase store RPC role boundaries', () => {
       ]);
   });
 
-  it('restores the exact FIFO subgroup lots, preserves the sale, and excludes it from net summaries', async () => {
+  it('restores the exact FIFO subgroup lots and deletes the sale with its movements', async () => {
     const subgroup = await asUser(db, ownerId, async () => db.query<{ subgroup_id: string }>(
       'select subgroup_id from public.list_store_stock_subgroups($1::bigint) where unit_cost_cents = 400',
       [priceGroupId],
@@ -517,14 +518,18 @@ describe('Supabase store RPC role boundaries', () => {
 
     const firstUndo = await callUndo(db, ownerId, saleId);
     expect(firstUndo).toMatchObject({ saleId, status: 'undone', unitsRestored: 3 });
-    const movementHistory = await asUser(db, ownerId, async () => db.query<{ movement_type: string; units_delta: number; sale_id: number; cost_total_cents: number | null; note: string }>(
-      'select movement_type, units_delta, sale_id, cost_total_cents, note from public.store_stock_movements where sale_id = $1::bigint order by id',
-      [saleId],
-    ));
-    expect(movementHistory.rows).toEqual([
-      { movement_type: 'venta', units_delta: -3, sale_id: saleId, cost_total_cents: 1200, note: '' },
-      { movement_type: 'ajuste', units_delta: 2, sale_id: saleId, cost_total_cents: 800, note: `Deshacer venta ${saleId}: reposición del lote FIFO ${originalSubgroupId}.` },
-      { movement_type: 'ajuste', units_delta: 1, sale_id: saleId, cost_total_cents: 400, note: `Deshacer venta ${saleId}: reposición del lote FIFO ${secondLot.rows[0].id}.` },
+    const { rows: sales } = await db.query('select id from public.store_sales where id = $1::bigint', [saleId]);
+    expect(sales).toEqual([]);
+    const { rows: movements } = await db.query('select id from public.store_stock_movements where sale_id = $1::bigint', [saleId]);
+    expect(movements).toEqual([]);
+    const { rows: allocations } = await db.query('select sale_id from public.store_sale_lot_allocations where sale_id = $1::bigint', [saleId]);
+    expect(allocations).toEqual([]);
+    const { rows: lots } = await db.query<{ id: number; remaining_units: number }>(
+      'select id, remaining_units from public.store_stock_lots where unit_cost_cents = 400 order by id',
+    );
+    expect(lots).toEqual([
+      { id: Number(originalSubgroupId), remaining_units: 2 },
+      { id: secondLot.rows[0].id, remaining_units: 3 },
     ]);
     await expect(callTodaySummary(db, ownerId)).resolves.toMatchObject({ totalCents: 0, unitsSold: 0, costTotalCents: 0, profitCents: 0 });
     const { rows: dashboardRows } = await asUser(db, ownerId, async () => db.query(
@@ -539,9 +544,7 @@ describe('Supabase store RPC role boundaries', () => {
     ));
     expect(restored.rows).toEqual([{ subgroup_id: originalSubgroupId, remaining_units: 5, unit_cost_cents: 400 }]);
 
-    const retry = await callSaleItems(db, ownerId, requestId, items);
-    expect(retry).toMatchObject({ saleId, undoAvailable: false, totalCents: sale.totalCents });
-    await expect(callUndo(db, ownerId, saleId)).resolves.toEqual(firstUndo);
+    await expect(callUndo(db, ownerId, saleId)).rejects.toMatchObject({ code: 'P0001' });
     await expect(asUser(db, ownerId, async () => db.query(
       'select subgroup_id, remaining_units::integer as remaining_units from public.list_store_stock_subgroups($1::bigint) where unit_cost_cents = 400',
       [priceGroupId],
@@ -678,14 +681,12 @@ describe('Supabase store RPC role boundaries', () => {
     await expect(callTodaySummary(db, ownerId)).resolves.toMatchObject({ totalCents: 0, unitsSold: 0 });
   });
 
-  it('deletes a sale that was already reversed without restoring its stock twice', async () => {
+  it('rejects logistics undo after a notification undo already removed the sale', async () => {
     const sale = await callSale(db, ownerId, 'logistics-undo-reversed-sale-1', priceGroupId);
     const saleId = Number(sale.saleId);
-    await expect(callUndo(db, ownerId, saleId)).resolves.toMatchObject({ status: 'undone' });
+    await expect(callUndo(db, ownerId, saleId)).resolves.toMatchObject({ status: 'undone', unitsRestored: 1 });
 
-    await expect(callLogisticsUndo(db, ownerId, saleId)).resolves.toMatchObject({
-      saleId, status: 'undone', unitsRestored: 1,
-    });
+    await expect(callLogisticsUndo(db, ownerId, saleId)).rejects.toMatchObject({ code: 'P0001' });
 
     const { rows: lots } = await db.query<{ remaining_units: number }>(
       'select remaining_units from public.store_stock_lots where unit_cost_cents = 400 order by id',
@@ -695,6 +696,30 @@ describe('Supabase store RPC role boundaries', () => {
     expect(sales).toEqual([]);
     const { rows: movements } = await db.query('select id from public.store_stock_movements where sale_id = $1::bigint', [saleId]);
     expect(movements).toEqual([]);
+  });
+
+  it('deletes a legacy reversed sale from its notification without restoring its stock again', async () => {
+    const sale = await callSale(db, staffId, 'legacy-reversed-sale-1', priceGroupId);
+    const saleId = Number(sale.saleId);
+    await db.query(
+      'insert into public.store_sale_reversals (business_id, sale_id, reversed_by_user_id, units_restored) values ($1::uuid, $2::bigint, $3::uuid, 1)',
+      [businessId, saleId, staffId],
+    );
+
+    await expect(callUndo(db, staffId, saleId)).resolves.toMatchObject({ saleId, status: 'undone', unitsRestored: 1 });
+
+    const { rows: sales } = await db.query('select id from public.store_sales where id = $1::bigint', [saleId]);
+    expect(sales).toEqual([]);
+    const { rows: movements } = await db.query('select id from public.store_stock_movements where sale_id = $1::bigint', [saleId]);
+    expect(movements).toEqual([]);
+    const { rows: lots } = await db.query<{ remaining_units: number }>(
+      'select remaining_units from public.store_stock_lots where unit_cost_cents = 400 order by id',
+    );
+    expect(lots).toEqual([{ remaining_units: 1 }]);
+    const { rows: groups } = await db.query<{ stock_units: number }>(
+      'select stock_units from public.store_price_groups where id = $1::bigint', [priceGroupId],
+    );
+    expect(groups).toEqual([{ stock_units: 1 }]);
   });
 
   it('restricts logistics undo to owners', async () => {
