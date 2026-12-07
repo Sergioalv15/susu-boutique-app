@@ -60,7 +60,7 @@ function LowStockNotice({ item, onPress }: { item: StoreStockItem; onPress: () =
         <Text style={[styles.lowStockTitle, { color: theme.colors.danger }]}>Importante · {lowStockLabel(item)}</Text>
         <Text style={[styles.caption, { color: theme.colors.mutedText }]}>{groupLabel(item)} · Reponer stock</Text>
       </View>
-      <Text style={[styles.chevron, { color: theme.colors.mutedText }]}>›</Text>
+      <Feather name="chevron-right" size={18} color={theme.colors.mutedText} />
     </Pressable>
   );
 }
@@ -600,7 +600,10 @@ export function StoreScreen() {
       <View style={styles.header}>
         {view !== 'stock' ? (
           <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={goBack}>
-            <Text style={[styles.backLabel, { color: theme.colors.primary }]}>‹ Volver</Text>
+            <View style={styles.backLink}>
+              <Feather name="chevron-left" size={18} color={theme.colors.primary} />
+              <Text style={[styles.backLabel, { color: theme.colors.primary }]}>Volver</Text>
+            </View>
           </Pressable>
         ) : null}
         <Text style={[styles.title, { color: theme.colors.text, fontFamily: theme.typography.serifFamily }]}>
@@ -940,16 +943,21 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 15,
   },
-  backLabel: {
-    fontSize: 15,
-    fontWeight: '600',
+  backLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     paddingVertical: 4,
   },
+  backLabel: {
+    fontSize: 15,
+    fontWeight: '500',
+  },
   sectionList: {
-    gap: 18,
+    gap: 16,
   },
   section: {
-    gap: 10,
+    gap: 12,
   },
   managementActions: {
     width: '100%',
@@ -964,7 +972,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   managementActionText: {
     fontWeight: '600',
@@ -989,18 +997,18 @@ const styles = StyleSheet.create({
   lowStockNotice: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     borderWidth: 1,
     padding: 12,
   },
   lowStockTitle: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   lowStockCaption: {
     fontSize: 13,
-    fontWeight: '600',
-    marginTop: 3,
+    fontWeight: '500',
+    marginTop: 4,
   },
   flex: {
     flex: 1,
@@ -1023,15 +1031,12 @@ const styles = StyleSheet.create({
   },
   groupCardCopy: {
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     gap: 4,
   },
   groupTitle: {
     fontSize: 17,
     fontWeight: '600',
-  },
-  chevron: {
-    fontSize: 26,
   },
   detail: {
     alignItems: 'center',
@@ -1044,8 +1049,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   detailPrice: {
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 28,
+    fontWeight: '500',
   },
   detailStock: {
     alignItems: 'center',
@@ -1055,8 +1060,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   stockNumber: {
-    fontSize: 30,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
   },
   optionList: {

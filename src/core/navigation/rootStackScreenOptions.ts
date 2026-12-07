@@ -11,7 +11,7 @@ export function createRootStackScreenOptions(theme: AppTheme = Theme) {
     contentStyle: { backgroundColor: theme.colors.background },
     headerShadowVisible: false,
     headerTitleStyle: {
-      fontWeight: '700' as const,
+      fontWeight: '600' as const,
     },
   };
 }

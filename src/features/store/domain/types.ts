@@ -40,6 +40,8 @@ export interface StockMovement {
   createdAt: string;
   costTotalCents?: number | null;
   chargedTotalCents?: number | null;
+  /** Present on sales movements so the UI can undo the whole sale. */
+  saleId?: number | null;
 }
 
 export interface TodaySalesSummary {

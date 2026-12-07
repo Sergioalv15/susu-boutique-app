@@ -259,9 +259,9 @@ const styles = StyleSheet.create({
     minHeight: 64,
     borderWidth: 1,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     justifyContent: 'center',
-    gap: 6,
+    gap: 8,
   },
   subgroupList: {
     width: '100%',
@@ -281,14 +281,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-    marginTop: 6,
+    marginTop: 8,
   },
   subgroupAction: {
     minHeight: 40,
     borderWidth: 1,
     borderRadius: 8,
     justifyContent: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
   },
   subgroupActionLabel: {
     fontSize: 14,
@@ -323,8 +323,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   stepperNumber: {
-    fontSize: 38,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
   },
   stepperLabel: {

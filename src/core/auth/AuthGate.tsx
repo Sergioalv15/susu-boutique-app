@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     alignSelf: 'center',
-    gap: 14,
+    gap: 16,
   },
   brand: {
     fontSize: 34,
@@ -253,28 +253,28 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   heading: {
-    fontSize: 22,
-    fontWeight: '600',
+    fontSize: 24,
+    fontWeight: '500',
     textAlign: 'center',
   },
   description: {
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   input: {
     minHeight: 48,
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
+    borderRadius: 8,
+    paddingHorizontal: 16,
     fontSize: 17,
   },
   error: {
     fontSize: 14,
   },
   link: {
-    paddingVertical: 10,
+    paddingVertical: 12,
     textAlign: 'center',
     fontSize: 15,
     fontWeight: '600',

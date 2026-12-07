@@ -63,10 +63,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#F5EFE6',
     padding: 16,
-    gap: 10,
+    gap: 12,
   },
   errorTitle: {
-    fontWeight: '700',
+    fontWeight: '600',
     fontSize: 20,
   },
   errorDescription: {
@@ -77,11 +77,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#5B3A29',
     borderRadius: 12,
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    marginTop: 6,
+    paddingVertical: 12,
+    marginTop: 8,
   },
   buttonText: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

@@ -1,4 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Screen } from '../../../../ui/components/Screen';
 import { PrimaryButton } from '../../../../ui/components/PrimaryButton';
@@ -42,7 +43,7 @@ function SupplierRow({ supplier, onPress }: { supplier: Supplier; onPress: () =>
           {formatCreated(supplier.createdAt)}
         </Text>
       </View>
-      <Text accessibilityElementsHidden style={[styles.chevron, { color: theme.colors.mutedText }]}>›</Text>
+      <Feather name="chevron-right" size={18} color={theme.colors.mutedText} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -100,7 +101,7 @@ export function SupplierListScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    gap: 6,
+    gap: 8,
   },
   title: {
     fontSize: 32,
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
   },
   row: {
     minHeight: 56,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
     alignItems: 'center',
@@ -130,9 +131,6 @@ const styles = StyleSheet.create({
   },
   created: {
     fontSize: 12,
-  },
-  chevron: {
-    fontSize: 24,
   },
   pressed: {
     opacity: 0.68,

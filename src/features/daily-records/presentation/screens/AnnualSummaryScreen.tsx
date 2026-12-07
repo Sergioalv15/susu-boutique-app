@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { Screen } from "../../../../ui/components/Screen";
 import { useTheme } from "../../../../core/theme/ThemeProvider";
@@ -43,7 +44,7 @@ export function AnnualSummaryScreen() {
             ]}
             onPress={handlePreviousYear}
           >
-            <Text style={[styles.yearButtonText, { color: theme.colors.text }]}>‹</Text>
+            <Feather name="chevron-left" size={20} color={theme.colors.text} />
           </Pressable>
 
           <View style={styles.titleArea}>
@@ -69,7 +70,7 @@ export function AnnualSummaryScreen() {
             ]}
             onPress={handleNextYear}
           >
-            <Text style={[styles.yearButtonText, { color: theme.colors.text }]}>›</Text>
+            <Feather name="chevron-right" size={20} color={theme.colors.text} />
           </Pressable>
         </View>
 
@@ -136,13 +137,13 @@ export function AnnualSummaryScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    gap: 6,
+    gap: 8,
   },
   headerTitleRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 10,
+    gap: 12,
   },
   yearButton: {
     minWidth: 44,
@@ -150,11 +151,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
-  },
-  yearButtonText: {
-    fontSize: 28,
-    lineHeight: 30,
-    fontWeight: "700",
   },
   controlPressed: {
     opacity: 0.62,
@@ -175,11 +171,11 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignSelf: "center",
     justifyContent: "center",
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
   todayButtonText: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "500",
   },
   list: {
     gap: 12,
@@ -188,7 +184,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 100,
-    gap: 10,
+    gap: 12,
   },
   muted: {},
   error: {

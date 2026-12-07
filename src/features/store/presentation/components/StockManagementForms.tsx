@@ -182,8 +182,8 @@ export function SubgroupRemovalForm({
 const styles = StyleSheet.create({
   form: {
     width: '100%',
-    gap: 10,
-    padding: 14,
+    gap: 12,
+    padding: 16,
     borderWidth: 1,
     borderColor: '#D8CEC2',
     borderRadius: 12,

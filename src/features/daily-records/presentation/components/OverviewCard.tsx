@@ -63,16 +63,16 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    rowGap: 10,
+    rowGap: 12,
   },
   metric: {
     width: '50%',
-    gap: 2,
+    gap: 4,
   },
   metricLabel: {
     fontSize: 13,

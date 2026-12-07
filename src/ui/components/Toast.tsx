@@ -59,7 +59,7 @@ export function Toast({ message, onHide }: Props) {
 const styles = StyleSheet.create({
   toast: {
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     alignSelf: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

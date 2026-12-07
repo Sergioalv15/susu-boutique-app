@@ -81,6 +81,28 @@ export function LogisticsScreen() {
     [monthStart, monthly.overview, monthly.records, scopedSalesSummary, visibleStock],
   );
 
+  const refreshAfterUndo = useCallback(async () => {
+    try {
+      const [nextMovements, nextStock, nextSales, nextCategorySales] = await Promise.all([
+        storeService.listRecentMovements(25),
+        storeService.listStockItems(),
+        storeService.getDashboardSummary(),
+        selectedCategoryId == null ? Promise.resolve(null) : storeService.getDashboardSummary(selectedCategoryId),
+      ]);
+      setMovements(nextMovements);
+      setStockItems(nextStock);
+      setSalesSummary(nextSales);
+      setCategorySalesSummary(
+        selectedCategoryId == null || nextCategorySales == null
+          ? null
+          : { categoryId: selectedCategoryId, summary: nextCategorySales },
+      );
+      await monthly.refresh();
+    } catch (cause) {
+      setError(errorMessage(cause));
+    }
+  }, [monthly.refresh, selectedCategoryId]);
+
   const loadInitial = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -103,6 +125,10 @@ export function LogisticsScreen() {
   useEffect(() => {
     void loadInitial();
   }, [loadInitial]);
+
+  const handleUndo = useCallback(async () => {
+    await refreshAfterUndo();
+  }, [refreshAfterUndo]);
 
   useFocusEffect(useCallback(() => {
     let mounted = true;
@@ -190,6 +216,7 @@ export function LogisticsScreen() {
                 params: scoped ? { category: scoped } : {},
               } as never);
             }}
+            onUndo={handleUndo}
           />
         </FadeIn>
       ) : null}
@@ -202,7 +229,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 980,
     alignSelf: 'center',
-    gap: 22,
+    gap: 24,
     paddingBottom: 32,
   },
   header: {
@@ -224,7 +251,7 @@ const styles = StyleSheet.create({
   linkButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8,

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Feather } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
@@ -55,10 +55,12 @@ function FilterChip({
   label,
   active,
   onPress,
+  dismiss = false,
 }: {
   label: string;
   active: boolean;
   onPress: () => void;
+  dismiss?: boolean;
 }) {
   const { theme } = useTheme();
 
@@ -81,6 +83,7 @@ function FilterChip({
       <Text style={[styles.chipText, { color: active ? theme.colors.primary : theme.colors.mutedText }]} numberOfLines={1}>
         {label}
       </Text>
+      {dismiss ? <Feather name="x" size={16} color={active ? theme.colors.primary : theme.colors.mutedText} /> : null}
     </Pressable>
   );
 }
@@ -95,22 +98,32 @@ export function MovementHistoryScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let mounted = true;
+  const loadMovements = useCallback(async () => {
     setLoading(true);
-    storeService.listRecentMovements(100)
-      .then((next) => {
-        if (mounted) setMovements(next);
-      })
-      .catch((cause) => {
-        if (mounted) setError(cause instanceof Error ? cause.message : 'No se pudo cargar el historial.');
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
-    return () => {
-      mounted = false;
-    };
+    try {
+      const next = await storeService.listRecentMovements(100);
+      setMovements(next);
+      setError(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo cargar el historial.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadMovements();
+  }, [loadMovements]);
+
+  // Undo already removed the sale: only reload the rows, keep the current list on
+  // screen so the screen does not flash a spinner over the whole history.
+  const handleUndo = useCallback(async () => {
+    try {
+      setMovements(await storeService.listRecentMovements(100));
+      setError(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo cargar el historial.');
+    }
   }, []);
 
   const visible = useMemo(
@@ -178,7 +191,7 @@ export function MovementHistoryScreen() {
                 />
               ))}
               {category ? (
-                <FilterChip label={`${category} ✕`} active onPress={() => setCategory(null)} />
+                <FilterChip label={category} active dismiss onPress={() => setCategory(null)} />
               ) : null}
             </View>
           </FadeIn>
@@ -219,6 +232,7 @@ export function MovementHistoryScreen() {
                         key={movement.id}
                         movement={movement}
                         timeLabel={movementTimeLabel(movement.createdAt)}
+                        onUndo={handleUndo}
                       />
                     ))}
                   </View>
@@ -244,35 +258,35 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingBottom: 32,
   },
-  tileGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tileGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tileGridDesktop: { flexWrap: 'nowrap' },
-  tile: { flexGrow: 1, flexBasis: 150, minWidth: 0, borderWidth: 1, padding: 12, gap: 3 },
-  tileHeading: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tileLabel: { flex: 1, fontSize: 12, fontWeight: '600' },
-  tileValue: { fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -0.3 },
-  tileHint: { fontSize: 12 },
+  tile: { flexGrow: 1, flexBasis: 150, minWidth: 0, borderWidth: 1, padding: 16, gap: 8 },
+  tileHeading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  tileLabel: { flex: 1, fontSize: 13, fontWeight: '500' },
+  tileValue: { fontSize: 24, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  tileHint: { fontSize: 13 },
   toolbar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  toolbarLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', marginRight: 2 },
-  chip: { borderWidth: 1, paddingHorizontal: 10, paddingVertical: 5, maxWidth: 200 },
-  chipText: { fontSize: 12, fontWeight: '600' },
-  panel: { borderWidth: 1, padding: 14, gap: 4 },
-  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 4 },
-  panelIcon: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  panelHeadingText: { flex: 1, minWidth: 0, gap: 1 },
-  panelTitle: { fontSize: 15, fontWeight: '700' },
-  panelSubtitle: { fontSize: 12 },
+  toolbarLabel: { fontSize: 13, fontWeight: '500' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, maxWidth: 200 },
+  chipText: { fontSize: 13, fontWeight: '500' },
+  panel: { borderWidth: 1, padding: 16, gap: 8 },
+  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
+  panelIcon: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  panelHeadingText: { flex: 1, minWidth: 0, gap: 4 },
+  panelTitle: { fontSize: 16, fontWeight: '500' },
+  panelSubtitle: { fontSize: 13 },
   dayHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 10,
+    gap: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     paddingVertical: 8,
-    marginTop: 6,
+    marginTop: 8,
   },
-  dayTitle: { fontSize: 13, fontWeight: '700', textTransform: 'capitalize' },
-  dayCount: { fontSize: 11.5 },
-  empty: { fontSize: 13, lineHeight: 18, paddingVertical: 6 },
-  note: { fontSize: 11.5, lineHeight: 16, textAlign: 'center' },
+  dayTitle: { fontSize: 13, fontWeight: '500', textTransform: 'capitalize' },
+  dayCount: { fontSize: 12 },
+  empty: { fontSize: 13, lineHeight: 20, paddingVertical: 8 },
+  note: { fontSize: 12, lineHeight: 20, textAlign: 'center' },
   status: { fontSize: 15, paddingVertical: 16 },
 });

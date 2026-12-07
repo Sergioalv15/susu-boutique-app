@@ -42,6 +42,7 @@ function createRepository(): StoreRepository {
       remainingUnits: 4,
     })),
     undoSale: vi.fn(async (saleId) => ({ saleId, status: 'undone' as const, unitsRestored: 1 })),
+    undoSaleFromLogistics: vi.fn(async (saleId) => ({ saleId, status: 'undone' as const, unitsRestored: 1 })),
     getTodaySummary: vi.fn(async () => ({ totalCents: 0, unitsSold: 0 })),
     listRecentMovements: vi.fn(async () => []),
   };
@@ -75,15 +76,22 @@ describe('StoreService', () => {
     expect(repository.undoSale).toHaveBeenCalledWith(7);
   });
 
-  it('rejects invalid undo ids and unsupported repositories', () => {
+  it('rejects invalid undo ids', () => {
     const repository = createRepository();
     const service = new StoreService(repository);
     expect(() => service.undoSale(0)).toThrow('identificador de venta');
+    expect(() => service.undoSaleFromLogistics(0)).toThrow('identificador de venta');
     expect(repository.undoSale).not.toHaveBeenCalled();
+    expect(repository.undoSaleFromLogistics).not.toHaveBeenCalled();
+  });
 
-    const unsupported = createRepository();
-    delete unsupported.undoSale;
-    expect(() => new StoreService(unsupported).undoSale(7)).toThrow('no está disponible');
+  it('undoes a sale from logistics through the repository', async () => {
+    const repository = createRepository();
+    const service = new StoreService(repository);
+
+    await expect(service.undoSaleFromLogistics(9)).resolves.toMatchObject({ saleId: 9, status: 'undone' });
+    expect(repository.undoSaleFromLogistics).toHaveBeenCalledWith(9);
+    expect(repository.undoSale).not.toHaveBeenCalled();
   });
 
   it('rejects invalid categories, prices, quantities, and sales', async () => {

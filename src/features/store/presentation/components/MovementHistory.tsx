@@ -1,9 +1,11 @@
 import { Feather } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { GestureResponderEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../../../core/theme/ThemeProvider';
 import { summarizeMovements } from '../../domain/movementHistory';
 import type { StockMovement, StockMovementType } from '../../domain/types';
 import { formatEuros } from './StoreComponents';
+import { storeService } from '../../infrastructure/container';
+import { undoMovementSale } from './movementSaleUndo';
 
 const KINDS: Record<StockMovementType, { label: string; icon: keyof typeof Feather.glyphMap }> = {
   venta: { label: 'Venta', icon: 'shopping-bag' },
@@ -71,9 +73,11 @@ function amountCents(movement: StockMovement): number | null {
 export function MovementRow({
   movement,
   timeLabel,
+  onUndo,
 }: {
   movement: StockMovement;
   timeLabel: string;
+  onUndo?: () => void;
 }) {
   const { theme } = useTheme();
   const kind = KINDS[movement.movementType];
@@ -83,6 +87,14 @@ export function MovementRow({
     : movement.movementType === 'entrada'
       ? theme.colors.investment
       : theme.colors.mutedText;
+  const saleId = movement.movementType === 'venta' ? movement.saleId ?? null : null;
+  const canUndo = saleId != null && Boolean(onUndo);
+
+  const handleUndo = (event: GestureResponderEvent) => {
+    event.stopPropagation();
+    if (saleId == null || !onUndo) return;
+    void undoMovementSale(saleId, (id) => storeService.undoSaleFromLogistics(id), onUndo);
+  };
 
   return (
     <View style={[styles.row, { borderBottomColor: theme.colors.border }]}>
@@ -107,6 +119,19 @@ export function MovementRow({
         <Text style={[styles.rowUnits, { color: theme.colors.mutedText }]} numberOfLines={1}>
           {movement.unitsDelta > 0 ? '+' : ''}{movement.unitsDelta} u
         </Text>
+        {canUndo && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Deshacer venta"
+            onPress={handleUndo}
+            style={({ pressed }) => [
+              styles.undoButton,
+              { backgroundColor: pressed ? theme.colors.danger : theme.colors.sales, opacity: pressed ? 0.7 : 1 },
+            ]}
+          >
+            <Feather name="rotate-ccw" size={14} color={theme.colors.onPrimary} />
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -131,10 +156,12 @@ export function RecentMovementsPanel({
   movements,
   scopeName,
   onOpenHistory,
+  onUndo,
 }: {
   movements: StockMovement[];
   scopeName: string | null;
   onOpenHistory: () => void;
+  onUndo?: () => void;
 }) {
   const { theme } = useTheme();
   const totals = summarizeMovements(movements);
@@ -188,7 +215,7 @@ export function RecentMovementsPanel({
             />
           </View>
           {movements.slice(0, 3).map((movement) => (
-            <MovementRow key={movement.id} movement={movement} timeLabel={movementWhenLabel(movement.createdAt)} />
+            <MovementRow key={movement.id} movement={movement} timeLabel={movementWhenLabel(movement.createdAt)} onUndo={onUndo} />
           ))}
         </>
       )}
@@ -197,32 +224,33 @@ export function RecentMovementsPanel({
 }
 
 const styles = StyleSheet.create({
-  panel: { borderWidth: 1, padding: 14, gap: 10 },
-  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-  panelIcon: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  panelHeadingText: { flex: 1, minWidth: 0, gap: 1 },
-  panelTitle: { fontSize: 15, fontWeight: '700' },
-  panelSubtitle: { fontSize: 12 },
-  historyLink: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  historyLinkText: { fontSize: 13, fontWeight: '700' },
-  empty: { fontSize: 13, lineHeight: 18, paddingVertical: 6 },
+  panel: { borderWidth: 1, padding: 16, gap: 12 },
+  panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  panelIcon: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  panelHeadingText: { flex: 1, minWidth: 0, gap: 4 },
+  panelTitle: { fontSize: 16, fontWeight: '500' },
+  panelSubtitle: { fontSize: 13 },
+  historyLink: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  historyLinkText: { fontSize: 13, fontWeight: '500' },
+  empty: { fontSize: 13, lineHeight: 20, paddingVertical: 8 },
   miniStats: { flexDirection: 'row', gap: 8 },
-  miniStat: { flex: 1, minWidth: 0, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, gap: 1 },
-  miniStatValue: { fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -0.2 },
-  miniStatLabel: { fontSize: 11 },
+  miniStat: { flex: 1, minWidth: 0, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, gap: 4 },
+  miniStatValue: { fontSize: 16, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  miniStatLabel: { fontSize: 12 },
   row: {
-    minHeight: 54,
+    minHeight: 56,
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     paddingVertical: 8,
   },
-  badge: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  rowMain: { flex: 1, minWidth: 0, gap: 2 },
-  rowTitle: { fontSize: 14, fontWeight: '600' },
-  rowSub: { fontSize: 12, lineHeight: 16 },
-  rowSide: { alignItems: 'flex-end', gap: 1 },
-  rowAmount: { fontSize: 14, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  rowUnits: { fontSize: 11.5, fontVariant: ['tabular-nums'] },
+  badge: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  rowMain: { flex: 1, minWidth: 0, gap: 4 },
+  rowTitle: { fontSize: 14, fontWeight: '500' },
+  rowSub: { fontSize: 12, lineHeight: 20 },
+  rowSide: { alignItems: 'flex-end', gap: 8, flexDirection: 'row' },
+  rowAmount: { fontSize: 14, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  rowUnits: { fontSize: 12, fontVariant: ['tabular-nums'] },
+  undoButton: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
 });

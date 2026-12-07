@@ -1,18 +1,19 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../../../core/theme/ThemeProvider';
 import { toIsoDate } from '../../../../core/utils/date';
 
 interface QuickAction {
   label: string;
-  emoji: string;
+  icon: keyof typeof Feather.glyphMap;
   href: string;
 }
 
 const ACTIONS: QuickAction[] = [
-  { label: 'Registrar día hoy', emoji: '📝', href: '' },
-  { label: 'Invertir hoy', emoji: '💰', href: '/investment/purchase' },
-  { label: 'Calendario', emoji: '📅', href: '/calendar' },
+  { label: 'Registrar día hoy', icon: 'edit-3', href: '' },
+  { label: 'Invertir hoy', icon: 'trending-up', href: '/investment/purchase' },
+  { label: 'Calendario', icon: 'calendar', href: '/calendar' },
 ];
 
 export function QuickActionRow() {
@@ -49,8 +50,10 @@ export function QuickActionRow() {
             ]}
             onPress={() => handlePress(action)}
           >
-            <Text style={styles.emoji}>{action.emoji}</Text>
-            <Text style={styles.label}>{action.label}</Text>
+            <View style={styles.icon}>
+              <Feather name={action.icon} size={22} color={theme.colors.onPrimary} />
+            </View>
+            <Text style={[styles.label, { color: theme.colors.onPrimary }]}>{action.label}</Text>
           </Pressable>
         );
       })}
@@ -67,20 +70,22 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 14,
+    paddingVertical: 16,
     gap: 4,
   },
   pressed: {
     opacity: 0.78,
     transform: [{ scale: 0.97 }],
   },
-  emoji: {
-    fontSize: 24,
+  icon: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   label: {
-    color: '#FFFFFF',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     textAlign: 'center',
   },
 });

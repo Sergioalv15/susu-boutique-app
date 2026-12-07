@@ -5,6 +5,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { Feather } from "@expo/vector-icons";
 import { isSameMonth } from "../../../../core/utils/date";
 import { useTheme } from "../../../../core/theme/ThemeProvider";
 import {
@@ -69,14 +70,7 @@ export function MonthlyCalendar({
           accessibilityRole="button"
           accessibilityLabel="Mes anterior"
         >
-          <Text
-            style={[
-              styles.monthButtonText,
-              { color: theme.colors.calendarText },
-            ]}
-          >
-            ‹
-          </Text>
+          <Feather name="chevron-left" size={20} color={theme.colors.calendarText} />
         </Pressable>
 
         <View style={styles.monthTitleArea}>
@@ -114,14 +108,7 @@ export function MonthlyCalendar({
           accessibilityRole="button"
           accessibilityLabel="Mes siguiente"
         >
-          <Text
-            style={[
-              styles.monthButtonText,
-              { color: theme.colors.calendarText },
-            ]}
-          >
-            ›
-          </Text>
+          <Feather name="chevron-right" size={20} color={theme.colors.calendarText} />
         </Pressable>
       </View>
 
@@ -429,7 +416,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 10,
+    gap: 12,
   },
   monthButton: {
     width: 44,
@@ -439,11 +426,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     // backgroundColor: theme.colors.primary,
   },
-  monthButtonText: {
-    fontSize: 28,
-    lineHeight: 30,
-    fontWeight: "700",
-  },
   controlPressed: {
     opacity: 0.62,
   },
@@ -451,13 +433,11 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     alignItems: "center",
-    gap: 2,
+    gap: 4,
   },
   yearLabel: {
     fontSize: 13,
-    letterSpacing: 4,
-    fontWeight: "600",
-    textTransform: "uppercase",
+    fontWeight: "500",
   },
   title: {
     fontSize: 32,
@@ -475,7 +455,7 @@ const styles = StyleSheet.create({
   legend: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 8,
   },
   legendLabel: {
     fontSize: 13,
@@ -484,7 +464,7 @@ const styles = StyleSheet.create({
   todayButton: {
     minWidth: 52,
     minHeight: 44,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -493,7 +473,7 @@ const styles = StyleSheet.create({
   },
   todayButtonText: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "500",
   },
   todayButtonTextDisabled: {
     opacity: 0.62,
@@ -516,7 +496,7 @@ const styles = StyleSheet.create({
   },
   weekdayHeader: {
     textAlign: "center",
-    fontWeight: "700",
+    fontWeight: "500",
     fontSize: 13,
   },
   grid: {
@@ -576,7 +556,7 @@ const styles = StyleSheet.create({
   },
   dayNumber: {
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "500",
   },
   currentMonthText: {
     opacity: 1,
@@ -620,7 +600,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: 8,
   },
   loadingText: {
     fontSize: 14,

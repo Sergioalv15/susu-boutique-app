@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useTheme } from '../../core/theme/ThemeProvider';
 
 interface LedgerRowProps {
@@ -32,13 +33,13 @@ export function LedgerRow({
           ) : null}
         </View>
         {onPress ? (
-          <Text
+          <Feather
+            name="chevron-right"
+            size={18}
+            color={theme.colors.mutedText}
             accessibilityElementsHidden
             importantForAccessibility="no"
-            style={[styles.chevron, { color: theme.colors.mutedText }]}
-          >
-            ›
-          </Text>
+          />
         ) : null}
       </View>
     </>
@@ -64,7 +65,7 @@ export function LedgerRow({
 const styles = StyleSheet.create({
   row: {
     minHeight: 48,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
     alignItems: 'center',
@@ -82,7 +83,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
   },
   valueBlock: {
     flexShrink: 1,
@@ -97,10 +98,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'right',
     flexShrink: 1,
-  },
-  chevron: {
-    fontSize: 22,
-    lineHeight: 24,
   },
   pressed: {
     opacity: 0.68,

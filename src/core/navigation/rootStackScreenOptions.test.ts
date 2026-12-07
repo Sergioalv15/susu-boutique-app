@@ -17,7 +17,7 @@ describe("rootStackScreenOptions", () => {
     expect(rootStackScreenOptions.headerTintColor).toBe(Theme.colors.text);
     expect(rootStackScreenOptions.headerShadowVisible).toBe(false);
     expect(rootStackScreenOptions.headerTitleStyle).toEqual({
-      fontWeight: "700",
+      fontWeight: "600",
     });
   });
 

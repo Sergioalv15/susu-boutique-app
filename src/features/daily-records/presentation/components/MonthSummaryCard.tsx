@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { formatCurrency } from '../../../../core/utils/currency';
 import { LedgerRow } from '../../../../ui/components/LedgerRow';
 import { useTheme } from '../../../../core/theme/ThemeProvider';
@@ -73,7 +74,7 @@ export function MonthSummaryCard({
             style={({ pressed }) => [styles.headerMonthButton, pressed ? styles.pressed : null]}
           >
             {monthTitle}
-            <Text accessibilityElementsHidden style={[styles.monthChevron, { color: theme.colors.mutedText }]}>›</Text>
+            <Feather name="chevron-right" size={18} color={theme.colors.mutedText} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         ) : monthTitle}
         {badge ? <Text style={[styles.badge, { color: theme.colors.primary }]}>{badge}</Text> : null}
@@ -127,9 +128,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  monthChevron: {
-    fontSize: 22,
   },
   badge: {
     fontSize: 13,

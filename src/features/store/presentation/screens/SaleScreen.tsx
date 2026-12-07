@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { PrimaryButton } from '../../../../ui/components/PrimaryButton';
 import { Screen } from '../../../../ui/components/Screen';
@@ -357,11 +358,16 @@ export function SaleScreen() {
             <Text style={[styles.subtitle, { color: theme.colors.mutedText }]}>Los precios pactados solo se aplican a esta venta.</Text>
             {isOwner ? <Text style={[styles.subtitle, { color: theme.colors.mutedText }]}>El beneficio bruto real se muestra al registrarla.</Text> : null}
           </View>
-          <PrimaryButton title={`CONFIRMAR VENTA · ${formatEuros(totalCents)}`} busy={busy} disabled={!validCart || busy} onPress={() => void completeSale()} />
+          <PrimaryButton title={`Confirmar venta · ${formatEuros(totalCents)}`} busy={busy} disabled={!validCart || busy} onPress={() => void completeSale()} />
         </View> : <StoreMessage message="Agrega las joyas. Puedes respetar su precio base o pactar otro por unidad." />}
         <View style={styles.list}>
           <Text style={[styles.prompt, colors]}>{currentCart.length ? 'Agregar otra joya' : 'Elige una categoría'}</Text>
-          {category !== null ? <Pressable disabled={busy} accessibilityRole="button" onPress={() => setCategory(null)} style={styles.textButton}><Text style={{ color: theme.colors.primary }}>‹ Todas las categorías</Text></Pressable> : null}
+          {category !== null ? (
+            <Pressable disabled={busy} accessibilityRole="button" onPress={() => setCategory(null)} style={styles.textButton}>
+              <Feather name="chevron-left" size={18} color={theme.colors.primary} />
+              <Text style={{ color: theme.colors.primary }}>Todas las categorías</Text>
+            </Pressable>
+          ) : null}
           {category === null ? categories.map((item) => <StoreCard key={item.id} disabled={busy} onPress={() => setCategory(item.id)} accessibilityLabel={`Elegir ${item.name}`}>
             <Text style={[styles.cardTitle, colors]}>{item.name}</Text>
           </StoreCard>) : stock.filter((item) => item.categoryId === category).map((group) => {
@@ -398,17 +404,17 @@ const styles = StyleSheet.create({
     zIndex: 20,
     elevation: 20,
   },
-  priceOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  priceOption: { minHeight: 48, padding: 14, borderWidth: 1, flexGrow: 1, alignItems: 'center' },
-  priceInput: { minHeight: 52, borderWidth: 1, paddingHorizontal: 14, fontSize: 22 },
-  textButton: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
+  priceOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  priceOption: { minHeight: 48, padding: 16, borderWidth: 1, flexGrow: 1, alignItems: 'center' },
+  priceInput: { minHeight: 52, borderWidth: 1, paddingHorizontal: 16, fontSize: 20 },
+  textButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8 },
   lineActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   content: {
     width: '100%',
     maxWidth: 680,
     alignSelf: 'center',
     gap: 20,
-    paddingBottom: 28,
+    paddingBottom: 32,
   },
   header: {
     gap: 4,
@@ -419,7 +425,7 @@ const styles = StyleSheet.create({
   },
   backLabel: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   title: {
     fontSize: 34,
@@ -429,7 +435,7 @@ const styles = StyleSheet.create({
   },
   prompt: {
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '500',
     marginBottom: 4,
   },
   list: {
@@ -437,38 +443,34 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   cardHint: {
     fontSize: 14,
-    marginTop: 3,
+    marginTop: 4,
   },
   groupRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  chevron: {
-    fontSize: 30,
-    lineHeight: 32,
-  },
   loading: {
     paddingVertical: 32,
   },
   successBanner: {
-    padding: 14,
-    gap: 3,
+    padding: 16,
+    gap: 4,
   },
   successTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   quantityScreen: {
     gap: 16,
   },
   selectedPrice: {
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 28,
+    fontWeight: '500',
   },
   remaining: {
     minHeight: 88,
@@ -483,8 +485,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   remainingValue: {
-    fontSize: 30,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
   },
 });

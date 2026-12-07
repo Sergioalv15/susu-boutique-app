@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonText: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 14,
     textAlign: 'center',
   },
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   modalHint: {
     fontSize: 14,
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    paddingVertical: 10,
+    paddingVertical: 12,
     paddingHorizontal: 12,
     fontSize: 17,
   },
@@ -394,16 +394,16 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     minHeight: 48,
-    paddingVertical: 10,
+    paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
   modalButtonText: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 15,
   },
   modalButtonTextPrimary: {
-    fontWeight: '700',
+    fontWeight: '500',
     fontSize: 15,
   },
 });

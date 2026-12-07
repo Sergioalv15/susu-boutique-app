@@ -10,9 +10,9 @@ const spacing = {
 } as const;
 
 const radius = {
-  sm: 6,
-  md: 10,
-  lg: 14,
+  sm: 8,
+  md: 12,
+  lg: 16,
 } as const;
 
 const typography = {

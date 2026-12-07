@@ -45,6 +45,7 @@ type MovementRow = {
   created_at: string;
   cost_total_cents: number | string | null;
   charged_total_cents: number | string | null;
+  sale_id: number | string | null;
   price_group: {
     price_cents: number | string;
     category: { name: string } | Array<{ name: string }>;
@@ -382,6 +383,12 @@ export class SupabaseStoreRepository implements StoreRepository {
     return mapSaleUndoResult(data as RpcSaleUndoResult);
   }
 
+  async undoSaleFromLogistics(saleId: number): Promise<SaleUndoResult> {
+    const { data, error } = await getSupabaseClient().rpc('undo_store_sale_from_logistics', { p_sale_id: saleId });
+    if (error) throw error;
+    return mapSaleUndoResult(data as RpcSaleUndoResult);
+  }
+
   async getTodaySummary(date: string): Promise<TodaySalesSummary> {
     const { start, end } = dateRange(date);
     const { data, error } = await getSupabaseClient().rpc('get_store_today_summary', {
@@ -408,7 +415,7 @@ export class SupabaseStoreRepository implements StoreRepository {
     const normalizedLimit = Math.min(100, Math.max(1, Math.floor(limit)));
     const { data, error } = await getSupabaseClient()
       .from('store_stock_movements')
-      .select('id,movement_type,units_delta,supplier_id,note,created_at,cost_total_cents,charged_total_cents,price_group:store_price_groups!inner(price_cents,category:store_categories!inner(name)),supplier:suppliers(name)')
+      .select('id,movement_type,units_delta,supplier_id,note,created_at,cost_total_cents,charged_total_cents,sale_id,price_group:store_price_groups!inner(price_cents,category:store_categories!inner(name)),supplier:suppliers(name)')
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
       .limit(normalizedLimit);
@@ -430,6 +437,7 @@ export class SupabaseStoreRepository implements StoreRepository {
         createdAt: row.created_at,
         costTotalCents: numberValue(row.cost_total_cents),
         chargedTotalCents: numberValue(row.charged_total_cents),
+        saleId: row.sale_id == null ? null : Number(row.sale_id),
       };
     });
   }

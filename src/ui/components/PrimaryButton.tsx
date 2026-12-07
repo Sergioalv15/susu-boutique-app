@@ -24,10 +24,10 @@ export function PrimaryButton({
 
   const animateScale = useCallback(
     (toValue: number) => {
-      Animated.spring(scale, {
+      Animated.timing(scale, {
         toValue,
-        speed: 40,
-        bounciness: 5,
+        duration: motion.duration.fast,
+        easing: motion.easing,
         useNativeDriver: motion.useNativeDriver,
       }).start();
     },
